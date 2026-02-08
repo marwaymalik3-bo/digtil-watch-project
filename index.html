@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Modern Animated Background</title>
+<script src="script .js" async></script>
+
+
+<style>
+body{
+    margin:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-family:Arial, sans-serif;
+    overflow:hidden;
+    background: #0f2027;
+    position: relative;
+}
+
+/* ANIMATED GRADIENT BACKGROUND */
+body::before {
+    content:"";
+    position:absolute;
+    top:0; left:0; width:100%; height:100%;
+    background: linear-gradient(270deg,#0f2027,#203a43,#2c5364,#0f2027);
+    background-size: 800% 800%;
+    animation: gradientAnimation 20s ease infinite;
+    z-index:-2;
+}
+
+/* FLOATING PARTICLES */
+body::after {
+    content:"";
+    position:absolute;
+    top:0; left:0; width:100%; height:100%;
+    background: radial-gradient(circle, rgba(255,255,255,0.1) 1px, transparent 1px);
+    background-size: 20px 20px;
+    animation: particlesMove 10s linear infinite;
+    z-index:-1;
+}
+
+/* ANIMATIONS */
+@keyframes gradientAnimation {
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+
+@keyframes particlesMove {
+    0%{background-position:0 0;}
+    100%{background-position:100px 100px;}
+}
+
+/* CONTAINER */
+.container{
+    display:flex;
+    align-items:center;
+    gap:40px;
+    animation: float 4s ease-in-out infinite;
+}
+
+@keyframes float{
+    0%, 100% { transform: translateY(0);}
+    50% { transform: translateY(-10px);}
+}
+
+/* IMAGE */
+.profile-img{
+    width:150px;
+    height:150px;
+    border-radius:50%;
+    border:3px solid #00ffd5;
+    box-shadow:0 0 25px #00ffd5;
+    cursor:pointer;
+    transition:0.6s ease;
+    animation: imgPulse 2s infinite;
+}
+
+.profile-img:hover{
+    transform: scale(1.15) rotate(5deg);
+    box-shadow:0 0 50px #00ffd5;
+}
+
+@keyframes imgPulse{
+    0%,100%{box-shadow:0 0 20px #00ffd5;}
+    50%{box-shadow:0 0 35px #00ffd5;}
+}
+
+/* CLOCK */
+.clock{
+    background:rgba(0,0,0,0.85);
+    color:#00ffd5;
+    padding:25px 50px;
+    font-size:52px;
+    border-radius:20px;
+    box-shadow:0 0 35px #00ffd5, 0 0 60px #00ffd5 inset;
+    font-weight:300;
+    font-family: 'Courier New', monospace;
+    animation: neonGlow 1.5s infinite alternate;
+    text-shadow:
+        0 0 5px #00ffd5,
+        0 0 10px #00ffd5,
+        0 0 20px #00ffd5,
+        0 0 40px #00ffd5;
+}
+
+@keyframes neonGlow{
+    from { text-shadow: 0 0 5px #00ffd5,0 0 10px #00ffd5,0 0 20px #00ffd5,0 0 40px #00ffd5; color:#00ffd5; }
+    to { text-shadow: 0 0 15px #00ffd5,0 0 25px #00ffd5,0 0 40px #00ffd5,0 0 60px #00ffd5; color:#00ffe0; }
+}
+
+/* MODAL */
+.modal{
+    display:none;
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,0.85);
+    justify-content:center;
+    align-items:center;
+    z-index:10;
+}
+
+.modal-content{
+    background:#111;
+    padding:30px;
+    border-radius:25px;
+    text-align:center;
+    box-shadow:0 0 45px #00ffd5, 0 0 70px #00ffd5 inset;
+    transform: scale(0.7) translateY(-50px);
+    opacity:0;
+    transition:0.25s ease;
+}
+
+.modal-content img{
+    width:220px;
+    border-radius:20px;
+    margin-bottom:20px;
+    animation: imgRotate 5s linear infinite;
+}
+
+@keyframes imgRotate{
+    0%{transform: rotate(0deg);}
+    100%{transform: rotate(360deg);}
+}
+
+.modal-content h2{
+    color:#00ffd5;
+    margin-bottom:5px;
+}
+
+.modal-content p{
+    color:#ccc;
+    margin-top:0;
+}
+
+/* MOBILE */
+@media (max-width:600px){
+    .container{
+        flex-direction:column;
+        gap:25px;
+    }
+    .clock{
+        font-size:38px;
+        padding:20px 30px;
+    }
+    .profile-img{
+        width:120px;
+        height:120px;
+    }
+    .modal-content img{
+        width:180px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <img src="img/IMG_7335 (2).JPG" class="profile-img" onclick="openModal()">
+    <div class="clock" id="clock">00:00:00 AM</div>
+</div>
+
+<!-- MODAL -->
+<div class="modal" id="modal" onclick="closeModal()">
+    <div class="modal-content">
+        <img src="img/IMG_7335 (2).JPG">
+        <h2>Malik Amir</h2>
+        <p>Frontend Developer</p>
+    </div>
+</div>
+
+</body>
+</html>
